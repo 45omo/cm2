@@ -1,0 +1,67 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "CM2 Train ANet (debug)",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/train.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": false,
+      "args": [
+        "--text_crossAttn",
+        "--ret_encoder",
+        "avg",
+        "--cfg_path",
+        "cfgs/anet_clip_cm2.yml",
+        "--exp_name",
+        "debug_anet",
+        "--sim_attention",
+        "cls_token",
+        "--target_domain",
+        "anet",
+        "--bank_type",
+        "anet",
+        "--soft_k",
+        "100",
+        "--window_size",
+        "20",
+        "--debug"
+      ]
+    },
+    {
+      "name": "CM2 Eval ANet (debug)",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/eval.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": false,
+      "args": [
+        "--bank_type",
+        "anet",
+        "--text_crossAttn",
+        "--text_crossAttn_loc",
+        "after",
+        "--sim_match",
+        "window_cos",
+        "--ret_text",
+        "token",
+        "--target_domain",
+        "anet",
+        "--down_proj",
+        "deep",
+        "--eval_folder",
+        "anet_clip_cm2",
+        "--exp_name",
+        "best",
+        "--eval_transformer_input_type",
+        "queries",
+        "--able_ret",
+        "--sim_attention",
+        "cls_token"
+      ]
+    }
+  ]
+}

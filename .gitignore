@@ -1,0 +1,43 @@
+# Runtime caches
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Editor and local workspace files
+.vscode/
+.idea/
+*.swp
+*.swo
+.tmp/
+
+# Python packaging/build outputs
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Native extension build artifacts
+*.so
+*.o
+*.a
+cm2/ops/build/
+cm2/ops/dist/
+cm2/ops/*.egg-info/
+
+# Experiment outputs and checkpoints
+save/
+*.pth
+*.pt
+*.ckpt
+*.tar
+*.tar.gz
+*.zip
+
+# Large/generated data artifacts
+data/**/features/
+bank/
+
+# Logs and generated reports
+*.log
+events.out.tfevents*
+tf_summary/
